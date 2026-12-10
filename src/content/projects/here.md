@@ -1,6 +1,6 @@
 ---
 title: "This Website"
-summary: "Static Astro site deployed from main to GitHub Pages via GitHub Actions with Dynadot DNS. Built as a lean technical hub kept strictly separate from books-by-autumn.li."
+summary: "Static Astro site deployed from main to GitHub Pages via GitHub Actions with Dynadot DNS. Built as a lean technical hub."
 order: 1
 ---
 

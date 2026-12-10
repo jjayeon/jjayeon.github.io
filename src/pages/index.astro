@@ -11,7 +11,7 @@ const projects = (await getCollection('projects')).sort(
   <div id="top"></div>
   <header>
     <h1>Autumn Chiu</h1>
-    <p>Systems architecture, documentation engineering, and developer tooling.</p>
+    <p>This website is still under construction! Eventually, it will host detailed descriptions of various systems, documentation, and tooling projects I'm working on. For now, enjoy the pretty layout and mobile-friendly design.</p>
     <nav class="topbar-nav" aria-label="Projects">
       {projects.map((project) => (
         <a href={`#${project.id}`}>{project.data.title}</a>
