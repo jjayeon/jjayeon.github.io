@@ -1,46 +1,23 @@
 ---
-const projects = [
-  {
-    id: 'here',
-    title: 'This Website',
-    href: '/projects/here',
-    cta: 'Read teardown',
-    summary:
-      'Static Astro site deployed from main to GitHub Pages via GitHub Actions with Dynadot DNS. Built as a lean technical hub kept strictly separate from books-by-autumn.li.',
-  },
-  {
-    id: 'pocket-programming',
-    title: 'Pocket Programming',
-    subtitle: 'turning your phone into a pocket-sized workstation',
-    href: '/projects/pocket-programming',
-    cta: 'Read teardown',
-    summary:
-      'Connecting an iPhone and Bluetooth keyboard to an Ubuntu server over Tailscale using Termius, Mosh, tmux, and Emacs—hardened for cellular drops, power cycles, and mobile-safe keybindings.',
-  },
-];
+import { getCollection } from 'astro:content';
+import LandingLayout from '../layouts/LandingLayout.astro';
+
+const projects = (await getCollection('projects')).sort(
+  (a, b) => a.data.order - b.data.order
+);
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Autumn Chiu — Projects</title>
-  </head>
-  <body>
-    <main>
-      <header>
-        <h1>Autumn Chiu</h1>
-        <p>Systems architecture, documentation engineering, and developer tooling.</p>
-      </header>
+<LandingLayout title="Autumn Chiu — Projects">
+  <header>
+    <h1>Autumn Chiu</h1>
+    <p>Systems architecture, documentation engineering, and developer tooling.</p>
+  </header>
 
-      {projects.map((project) => (
-        <section id={project.id}>
-          <h2><a href={project.href}>{project.title}</a></h2>
-          {project.subtitle && <p>{project.subtitle}</p>}
-          <p>{project.summary}</p>
-          <a href={project.href}>{project.cta}</a>
-        </section>
-      ))}
-    </main>
-  </body>
-</html>
+  {projects.map((project) => (
+    <section id={project.id}>
+      <h2><a href={`/projects/${project.id}/`}>{project.data.title}</a></h2>
+      <p>{project.data.summary}</p>
+      <a href={`/projects/${project.id}/`}>Read teardown</a>
+    </section>
+  ))}
+</LandingLayout>

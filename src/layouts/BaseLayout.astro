@@ -1,0 +1,120 @@
+---
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = 'Systems architecture, documentation engineering, and developer tooling.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --bg-ground: #121316;
+    --bg-surface: #191b20;
+    --bg-code: #1f2229;
+    --text-primary: #e8e5df;
+    --text-muted: #a6a198;
+    --accent: #e45d2b;
+    --accent-hover: #f27746;
+    --border-subtle: #2a2e37;
+
+    --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+    --measure: 68ch;
+    --radius: 6px;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    background-color: var(--bg-ground);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    line-height: 1.65;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg-ground);
+    color: var(--text-primary);
+  }
+
+  a {
+    color: var(--accent-hover);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  a:hover {
+    color: var(--accent);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    line-height: 1.25;
+    color: var(--text-primary);
+  }
+
+  p,
+  ul,
+  ol,
+  blockquote {
+    margin-top: 0;
+  }
+
+  code,
+  pre {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+  }
+
+  code:not(.astro-code code) {
+    background-color: var(--bg-code);
+    padding: 0.15em 0.35em;
+    border-radius: 4px;
+  }
+
+  pre:not(.astro-code) {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius);
+    padding: 1rem;
+    overflow-x: auto;
+  }
+
+  pre:not(.astro-code) code {
+    background: none;
+    padding: 0;
+  }
+
+  .astro-code {
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius);
+    padding: 1rem;
+    overflow-x: auto;
+  }
+</style>

@@ -1,43 +1,39 @@
 ---
+import { getCollection } from 'astro:content';
+import BaseLayout from './BaseLayout.astro';
+
 interface Props {
   title: string;
-  subtitle?: string;
+  description?: string;
 }
 
-const { title, subtitle } = Astro.props;
+const { title, description } = Astro.props;
 
-const projectLinks = [
-  { label: 'This Website', href: '/projects/here' },
-  { label: 'Pocket Programming', href: '/projects/pocket-programming' },
-];
+const projects = (await getCollection('projects')).sort(
+  (a, b) => a.data.order - b.data.order
+);
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title} — Autumn Chiu</title>
-  </head>
-  <body>
-    <div class="shell">
-      <aside aria-label="Projects">
-        <a href="/">← All Projects</a>
-        <nav>
-          <ul>
-            {projectLinks.map((item) => (
-              <li><a href={item.href}>{item.label}</a></li>
-            ))}
-          </ul>
-        </nav>
-      </aside>
+<BaseLayout title={`${title} — Autumn Chiu`} description={description}>
+  <div class="project-shell">
+    <aside class="sidebar" aria-label="Projects">
+      <a class="back-link" href="/">← All Projects</a>
+      <nav>
+        <ul>
+          {projects.map((project) => (
+            <li>
+              <a href={`/projects/${project.id}/`}>{project.data.title}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </aside>
 
-      <article>
-        <header>
-          <h1>{title}</h1>
-          {subtitle && <p>{subtitle}</p>}
-        </header>
-        <slot />
-      </article>
-    </div>
-  </body>
-</html>
+    <article class="content">
+      <header class="project-header">
+        <h1>{title}</h1>
+      </header>
+      <slot />
+    </article>
+  </div>
+</BaseLayout>
