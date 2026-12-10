@@ -1,5 +1,4 @@
 ---
-import { getCollection } from 'astro:content';
 import BaseLayout from './BaseLayout.astro';
 
 interface Props {
@@ -8,32 +7,66 @@ interface Props {
 }
 
 const { title, description } = Astro.props;
-
-const projects = (await getCollection('projects')).sort(
-  (a, b) => a.data.order - b.data.order
-);
 ---
 
 <BaseLayout title={`${title} — Autumn Chiu`} description={description}>
   <div class="project-shell">
-    <aside class="sidebar" aria-label="Projects">
-      <a class="back-link" href="/">← All Projects</a>
-      <nav>
-        <ul>
-          {projects.map((project) => (
-            <li>
-              <a href={`/projects/${project.id}/`}>{project.data.title}</a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-    </aside>
-
     <article class="content">
       <header class="project-header">
         <h1>{title}</h1>
       </header>
       <slot />
     </article>
+
+    <a class="floating-home" href="/">← Home</a>
   </div>
 </BaseLayout>
+
+<style>
+  .project-shell {
+    max-width: var(--measure);
+    margin: 0 auto;
+    padding: 2.5rem 1.25rem 6rem;
+  }
+
+  .project-header {
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .project-header h1 {
+    margin: 0;
+    line-height: 1.2;
+  }
+
+  .floating-home {
+    position: fixed;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    z-index: 20;
+    padding: 0.5rem 0.85rem;
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius);
+    font-size: 2rem;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+
+  .floating-home:hover {
+    color: var(--accent-hover);
+    border-color: var(--accent);
+  }
+
+  @media (max-width: 600px) {
+    .floating-home {
+      right: 1rem;
+      bottom: 1rem;
+      padding: 0.45rem 0.75rem;
+      font-size: 0.85rem;
+    }
+  }
+</style>

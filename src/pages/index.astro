@@ -8,16 +8,25 @@ const projects = (await getCollection('projects')).sort(
 ---
 
 <LandingLayout title="Autumn Chiu — Projects">
+  <div id="top"></div>
   <header>
     <h1>Autumn Chiu</h1>
     <p>Systems architecture, documentation engineering, and developer tooling.</p>
+    <nav class="topbar-nav" aria-label="Projects">
+      {projects.map((project) => (
+        <a href={`#${project.id}`}>{project.data.title}</a>
+      ))}
+    </nav>
   </header>
 
   {projects.map((project) => (
     <section id={project.id}>
       <h2><a href={`/projects/${project.id}/`}>{project.data.title}</a></h2>
       <p>{project.data.summary}</p>
-      <a href={`/projects/${project.id}/`}>Read teardown</a>
+      <div class="section-actions">
+        <a href={`/projects/${project.id}/`}>Read teardown</a>
+        <a href="#top">Back to top</a>
+      </div>
     </section>
   ))}
 </LandingLayout>
