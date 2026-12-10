@@ -4,6 +4,12 @@ summary: "Connecting an iPhone and Bluetooth keyboard to an Ubuntu server over T
 order: 2
 ---
 
+# title
+
+here's some text
+
+and here's some code
+
 ```bash
 tmux new -s dev
 mosh minibox -- tmux attach -t dev

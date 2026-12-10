@@ -4,6 +4,12 @@ summary: "Static Astro site deployed from main to GitHub Pages via GitHub Action
 order: 1
 ---
 
+# title
+
+here's some markdown text
+
+here's some code, too!
+
 ```yaml
 # .github/workflows/deploy.yml
 on:
