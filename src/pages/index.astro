@@ -1,17 +1,20 @@
 ---
-import { getCollection } from 'astro:content';
+import { getEntry, getCollection, render } from 'astro:content';
 import LandingLayout from '../layouts/LandingLayout.astro';
+
+const landing = await getEntry('landing', 'index');
+const { Content } = await render(landing);
 
 const projects = (await getCollection('projects')).sort(
   (a, b) => a.data.order - b.data.order
 );
 ---
 
-<LandingLayout title="Autumn Chiu — Projects">
+<LandingLayout title="{landing.data.title}">
   <div id="top"></div>
   <header>
-    <h1>Autumn Chiu</h1>
-    <p>This website is still under construction! Eventually, it will host detailed descriptions of various systems, documentation, and tooling projects I'm working on. For now, enjoy the pretty layout and mobile-friendly design.</p>
+    <h1>{landing.data.title}</h1>
+    <Content />
     <nav class="topbar-nav" aria-label="Projects">
       {projects.map((project) => (
         <a href={`#${project.id}`}>{project.data.title}</a>
