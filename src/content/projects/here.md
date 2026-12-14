@@ -179,7 +179,7 @@ Why? Because they're all annoying to use on mobile. I've never had a good experi
 
 There's one place where you can see all my projects in a compact list. If one sounds interesting, tap to scroll down to its description. Tap another button to read the full article. Once you're done, tap Home to see the full list again. If you want to browse, just scroll; if you get lost, just tap `Back to top`.
 
-I know I said I'm not a frontend dev, but I do feel strongly about streamlined UX and usability. Honestly, I think developers are so used to jumping through hoops that they barely register the friction; a power user will happily dig through GitHub tags and releases to find a "Download" button, but for average folks, every extra second spent hunting and pecking is another second eroding patience and trust.
+I know I said I'm not a frontend dev, but I do feel strongly about streamlined UX and usability. Honestly, I think developers are so used to jumping through hoops that they barely register the friction; a power user will happily dig through GitHub tags and releases to find a "Download" button, but for average folks, every extra second spent hunting and pecking is another second eroding patience and trust. When it comes to UI, simple is better!
 
 ## Get in Touch!
 
@@ -187,6 +187,6 @@ Incidentally, if you're thinking about hiring me for devrel/documentation/other 
 
 If you want to chat, drop me a line at `autumn.chiu.136 [at] gmail.com`; I check my email every day, and it's the best way to reach me.
 
-You can also add me on Discord at `autmchiu` or KakaoTalk at `autumnchiu`, although if you have issues with privacy settings, email is the safer bet!
+You can also add me on Discord at `autumnchiu` or KakaoTalk at `autmchiu`, although if you have issues with privacy settings, email is the safer bet!
 
 Thanks so much for reading all this! Why not pick another article from the homepage while you're here? :)
